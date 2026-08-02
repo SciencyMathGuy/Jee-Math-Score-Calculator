@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Marks Calculator</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#1e1e2f;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.container{
+    background:#2d2d44;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+h2{text-align:center;}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#00c853;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:17px;
+    cursor:pointer;
+}
+button:hover{
+    background:#00a844;
+}
+.result{
+    margin-top:20px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>JEE Marks Calculator</h2>
+
+<label>Correct Questions</label>
+<input type="number" id="correct" value="0">
+
+<label>Incorrect Questions</label>
+<input type="number" id="wrong" value="0">
+
+<label>Unattempted Questions</label>
+<input type="number" id="unattempted" value="0">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="output"></div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let c=Number(document.getElementById("correct").value);
+let w=Number(document.getElementById("wrong").value);
+let u=Number(document.getElementById("unattempted").value);
+
+let total=c+w+u;
+
+if(total!=90){
+document.getElementById("output").innerHTML=
+"<span style='color:orange;'>⚠ Total Questions = "+total+" (JEE Main has 90 questions in this calculator)</span>";
+return;
+}
+
+let marks=(c*4)-(w);
+
+let attempted=c+w;
+
+let accuracy=attempted==0?0:(c/attempted*100);
+
+let attemptRate=(attempted/90*100);
+
+document.getElementById("output").innerHTML=
+`
+<b>Total Marks:</b> ${marks}/360 <br><br>
+
+<b>Accuracy:</b> ${accuracy.toFixed(2)}%<br><br>
+
+<b>Attempt Rate:</b> ${attemptRate.toFixed(2)}%<br><br>
+
+<b>Attempted:</b> ${attempted}<br>
+
+<b>Unattempted:</b> ${u}
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
